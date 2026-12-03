@@ -25,12 +25,14 @@ include 'inc/cloudfront.php';
 include 'inc/disable-ai.php';
 include 'inc/disable-abilities.php';
 include 'inc/disable-client-media.php';
+include 'inc/disable-custom-css.php';
 include 'inc/disable-user-api.php';
 include 'inc/auth0-db-version.php';
 include 'inc/pagecache-purge.php';
 include 'inc/pagecache-controller.php';
 include 'inc/relevanssi.php';
 include 'inc/sentry-browser-sdk.php';
+include 'inc/image-handling.php';
 
 
 // Only include the network dashboard if this is a multisite setup
