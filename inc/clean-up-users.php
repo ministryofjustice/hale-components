@@ -171,7 +171,8 @@ function hale_cleanup_users() {
 add_action('hale_cleanup_users_cron', 'hale_cleanup_users');
 // Schedule at next 3am
 if ( ! wp_next_scheduled('hale_cleanup_users_cron') ) {
-    
+    $now = time();
+
     // Get today's 3am
     $today_3am = strtotime('today 3:00', $now);
 
