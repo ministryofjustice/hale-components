@@ -14,9 +14,11 @@ To update to a newer version:
 V=10.51.0   # new version
 mkdir -p lib/sentry-browser-sdk/$V && cd lib/sentry-browser-sdk/$V
 for f in bundle.min.js bundle.tracing.min.js bundle.replay.min.js bundle.tracing.replay.min.js; do
-  curl -sSL -o $f https://browser.sentry-cdn.com/$V/$f
+  for ext in "" ".map"; do
+    curl -fsSL -o "$f$ext" "https://browser.sentry-cdn.com/$V/$f$ext"
+  done
 done
-shasum -a 256 bundle*.js > SHA256SUMS
+shasum -a 256 bundle*.js bundle*.js.map > SHA256SUMS
 ```
 
 Then set `HALE_SENTRY_BROWSER_SDK_VERSION` in `inc/sentry-browser-sdk.php`, remove the old directory, and check
